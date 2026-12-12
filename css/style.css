@@ -1166,6 +1166,9 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
 .footer__social a:hover { color: var(--clr-gold); transform: translateY(-3px); }
 .footer__social-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--clr-border); }
 .footer__copy { font-size: 10px; letter-spacing: 2px; color: rgba(122,112,104,0.5); text-transform: uppercase; }
+.footer__builder { font-size: 10px; letter-spacing: 2px; color: rgba(122,112,104,0.5); text-transform: uppercase; margin-top: -20px; }
+.footer__builder a { color: var(--clr-muted); transition: color 0.3s; }
+.footer__builder a:hover { color: var(--clr-gold); }
 
 /* ===== REVEAL ANIMATIONS ===== */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo); }
@@ -1920,6 +1923,7 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
 
   /* --- Footer (compact mobile) --- */
   .footer { padding: 40px 14px 28px; gap: 24px; }
+  .footer__builder { margin-top: -14px; }
   .footer__quote { padding: 18px 20px; }
   .footer__quote p { font-size: 14px; min-height: 70px; }
 }
