@@ -60,6 +60,16 @@ async function loadFirestoreGallery() {
   }
 }
 
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 function getOptimizedCloudinaryUrl(url, width = 800) {
   // If the cloud restricts dynamic transformations, the optimized URL will return 401/403.
   // To ensure images always load, we fallback to the original URL.
@@ -96,10 +106,10 @@ function createGalleryCardDOM(item) {
     const mqThumb = `https://img.youtube.com/vi/${cleanYtId}/mqdefault.jpg`;
     const brandFallback = `assets/images/ramg-prods.png`;
 
-    const onerrorAttr = `if(!this.dataset.failStep){this.dataset.failStep=1;this.src='${hqThumb}';}else if(this.dataset.failStep=='1'){this.dataset.failStep=2;this.src='${mqThumb}';}else{this.src='${brandFallback}';}`;
+    const onerrorAttr = `if(!this.dataset.failStep){this.dataset.failStep=1;this.src='${escapeHtml(hqThumb)}';}else if(this.dataset.failStep=='1'){this.dataset.failStep=2;this.src='${escapeHtml(mqThumb)}';}else{this.src='${brandFallback}';}`;
 
     card.innerHTML = `
-      <img src="${primaryThumb}" alt="${item.title || 'Video'}" loading="lazy" onerror="${onerrorAttr}" />
+      <img src="${escapeHtml(primaryThumb)}" alt="${escapeHtml(item.title || 'Video')}" loading="lazy" onerror="${onerrorAttr}" />
       <div class="gallery-card__video-badge">
         <svg viewBox="0 0 24 24">
           <polygon points="6 3 20 12 6 21 6 3"></polygon>
@@ -113,7 +123,7 @@ function createGalleryCardDOM(item) {
     const optimizedUrl = getOptimizedCloudinaryUrl(rawUrl, 800);
     card.setAttribute("data-image-url", optimizedUrl);
     card.innerHTML = `
-      <img src="${optimizedUrl}" alt="${item.title || 'Photo'}" loading="lazy" />
+      <img src="${escapeHtml(optimizedUrl)}" alt="${escapeHtml(item.title || 'Photo')}" loading="lazy" />
       <div class="gallery-card__expand">&#10530;</div>
     `;
   }

@@ -6,8 +6,13 @@
   <title>RamG Production — Fine Art Wedding Photography &amp; Cinematic Films | Belgium</title>
   <meta name="description" content="RamG Production — Belgium-based luxury fine art wedding photographer &amp; videographer capturing emotional ceremonies, couple portraits, and authentic love stories worldwide." />
   <meta name="keywords" content="RamG Production, Belgium wedding photographer, fine art wedding photography, wedding videographer Belgium, Brussels wedding photographer, destination wedding Europe, luxury wedding film" />
-  <link rel="canonical" href="https://ramgproduction.com/" />
+  <link rel="canonical" href="https://www.ramgprods.com/" />
   
+  <!-- Fonts & Resource Hints (Zero render-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" />
+
   <!-- YouTube / Google DNS Preconnect for fast video startup -->
   <link rel="preconnect" href="https://www.youtube.com" />
   <link rel="preconnect" href="https://www.youtube-nocookie.com" />
@@ -25,10 +30,13 @@
   
   <!-- Open Graph / Facebook / WhatsApp -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ramgproduction.com/" />
+  <meta property="og:url" content="https://www.ramgprods.com/" />
   <meta property="og:title" content="RamG Production — Fine Art Wedding Photography &amp; Cinematic Films | Belgium" />
   <meta property="og:description" content="Belgium-based fine art wedding photographer &amp; videographer capturing quiet human moments, emotional ceremonies, and authentic love stories worldwide." />
-  <meta property="og:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta property="og:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RamG Production — Luxury Fine Art Wedding Photography &amp; Cinematic Films" />
   <meta property="og:site_name" content="RamG Production" />
   <meta property="og:locale" content="en_US" />
 
@@ -36,14 +44,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RamG Production — Fine Art Wedding Photography &amp; Cinematic Films" />
   <meta name="twitter:description" content="Capturing light, stillness, and human emotion since 2020. Available for worldwide commissions." />
-  <meta name="twitter:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image:alt" content="RamG Production — Luxury Fine Art Wedding Photography &amp; Cinematic Films" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/ramg-prods.png" />
   <link rel="apple-touch-icon" href="assets/images/ramg-prods.png" />
 
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="preload" href="assets/images/Ram G.webm" as="video" type="video/webm" fetchpriority="high">
 
   <!-- Schema.org JSON-LD (SEO, AEO, GEO) -->
   <script type="application/ld+json">
@@ -52,11 +60,11 @@
     "@graph": [
       {
         "@type": ["PhotographyBusiness", "LocalBusiness"],
-        "@id": "https://ramgproduction.com/#organization",
+        "@id": "https://www.ramgprods.com/#organization",
         "name": "RamG Production",
-        "url": "https://ramgproduction.com/",
-        "logo": "https://ramgproduction.com/assets/images/ramg-prods.png",
-        "image": "https://ramgproduction.com/assets/images/ramg-prods.png",
+        "url": "https://www.ramgprods.com/",
+        "logo": "https://www.ramgprods.com/assets/images/ramg-prods.png",
+        "image": "https://www.ramgprods.com/assets/images/ramg-prods.png",
         "description": "Belgium-based luxury fine art wedding photographer and visual production studio dedicated to documenting love stories and cinematic films worldwide.",
         "telephone": "+32493899387",
         "email": "Ramgprods@gmail.com",
@@ -70,6 +78,20 @@
           "latitude": "50.8503",
           "longitude": "4.3517"
         },
+        "areaServed": [
+          { "@type": "Country", "name": "Belgium" },
+          { "@type": "AdministrativeArea", "name": "Brussels" },
+          { "@type": "AdministrativeArea", "name": "Flanders" },
+          { "@type": "AdministrativeArea", "name": "Wallonia" },
+          { "@type": "Continent", "name": "Europe" }
+        ],
+        "knowsAbout": [
+          "Fine Art Wedding Photography",
+          "Cinematic Wedding Films",
+          "Engagement Sessions",
+          "Destination Wedding Videography",
+          "Editorial Couple Portraits"
+        ],
         "sameAs": [
           "https://www.instagram.com/ramgprods"
         ],
@@ -77,35 +99,59 @@
       },
       {
         "@type": "WebSite",
-        "@id": "https://ramgproduction.com/#website",
-        "url": "https://ramgproduction.com/",
+        "@id": "https://www.ramgprods.com/#website",
+        "url": "https://www.ramgprods.com/",
         "name": "RamG Production",
         "publisher": {
-          "@id": "https://ramgproduction.com/#organization"
+          "@id": "https://www.ramgprods.com/#organization"
         }
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://ramgproduction.com/#breadcrumb",
+        "@id": "https://www.ramgprods.com/#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://ramgproduction.com/"
+            "item": "https://www.ramgprods.com/"
           }
         ]
       },
       {
         "@type": "FAQPage",
-        "@id": "https://ramgproduction.com/#faq",
+        "@id": "https://www.ramgprods.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "What services does RamG Production offer in Belgium?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RamG Production specializes in fine art wedding photography, cinematic wedding films, engagement sessions (E-Shoots), and editorial portraiture."
+              "text": "RamG Production specializes in luxury fine art wedding photography, 4K cinematic wedding films, engagement story sessions (E-Shoots), and editorial portraiture across Belgium and worldwide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is RamG Production located and do you travel for destination weddings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RamG Production is based in Belgium (serving Brussels, Antwerp, Ghent, Bruges, and all regions) and regularly travels across Western Europe and destination wedding locations worldwide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the turnaround time for wedding photo galleries and films?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sneak-peek preview galleries are delivered within 48 to 72 hours. Your complete curated high-resolution print gallery and 4K cinematic highlight film are delivered within 4 to 6 weeks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can we book RamG Production for our wedding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Inquiries can be submitted directly through our contact page (https://www.ramgprods.com/contact), via email at Ramgprods@gmail.com, or directly via WhatsApp at +32 493 89 93 87."
             }
           }
         ]
@@ -149,15 +195,15 @@
 
   <!-- NAV -->
   <nav class="nav" id="nav">
-    <a href="index.html" class="nav__brand-logo" aria-label="RamG Production Home">
+    <a href="/" class="nav__brand-logo" aria-label="RamG Production Home">
       <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__brand-logo-img" />
     </a>
     <ul class="nav__desktop-links">
-      <li><a href="index.html" class="nav__desktop-link active">Home</a></li>
-      <li><a href="about.html" class="nav__desktop-link">About</a></li>
-      <li><a href="gallery.html" class="nav__desktop-link">Gallery</a></li>
-      <li><a href="reviews.html" class="nav__desktop-link">Reviews</a></li>
-      <li><a href="contact.html" class="nav__desktop-link">Contact</a></li>
+      <li><a href="/" class="nav__desktop-link active">Home</a></li>
+      <li><a href="/about" class="nav__desktop-link">About</a></li>
+      <li><a href="/gallery" class="nav__desktop-link">Gallery</a></li>
+      <li><a href="/reviews" class="nav__desktop-link">Reviews</a></li>
+      <li><a href="/contact" class="nav__desktop-link">Contact</a></li>
     </ul>
     <button class="nav__burger" id="burgerBtn" aria-label="Toggle Menu">
       <span class="nav__burger-text">Menu</span>
@@ -174,7 +220,7 @@
       
       <!-- Top Header inside Menu -->
       <div class="nav__overlay-header">
-        <a href="index.html" class="nav__logo">
+        <a href="/" class="nav__logo">
           <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__overlay-logo-img" />
         </a>
         <button class="nav__overlay-close" id="overlayCloseBtn" aria-label="Close Menu">
@@ -193,31 +239,31 @@
         <nav class="nav__overlay-nav">
           <ul class="nav__overlay-list">
             <li class="nav__overlay-item">
-              <a href="index.html" class="nav__overlay-link">
+              <a href="/" class="nav__overlay-link">
                 <span class="nav__overlay-num">01</span>
                 <span class="nav__overlay-label">Home</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="about.html" class="nav__overlay-link">
+              <a href="/about" class="nav__overlay-link">
                 <span class="nav__overlay-num">02</span>
                 <span class="nav__overlay-label">About</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="gallery.html" class="nav__overlay-link">
+              <a href="/gallery" class="nav__overlay-link">
                 <span class="nav__overlay-num">03</span>
                 <span class="nav__overlay-label">Gallery</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="reviews.html" class="nav__overlay-link">
+              <a href="/reviews" class="nav__overlay-link">
                 <span class="nav__overlay-num">04</span>
                 <span class="nav__overlay-label">Reviews</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="contact.html" class="nav__overlay-link">
+              <a href="/contact" class="nav__overlay-link">
                 <span class="nav__overlay-num">05</span>
                 <span class="nav__overlay-label">Contact</span>
               </a>
@@ -268,7 +314,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide2.webp">
-            <img src="assets/images/hero/desktop/slide2.webp" alt="Wedding ceremony" fetchpriority="high" />
+            <img src="assets/images/hero/desktop/slide2.webp" alt="Wedding ceremony" loading="lazy" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -277,7 +323,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide3.webp">
-            <img src="assets/images/hero/desktop/slide3.webp" alt="Romantic couple portrait" fetchpriority="high" />
+            <img src="assets/images/hero/desktop/slide3.webp" alt="Romantic couple portrait" loading="lazy" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -286,7 +332,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide4.webp">
-            <img src="assets/images/hero/desktop/slide4.webp" alt="Fine art wedding" fetchpriority="high" />
+            <img src="assets/images/hero/desktop/slide4.webp" alt="Fine art wedding" loading="lazy" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -295,7 +341,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide5.webp">
-            <img src="assets/images/hero/desktop/slide5.webp" alt="Couple outdoors golden hour" fetchpriority="high" />
+            <img src="assets/images/hero/desktop/slide5.webp" alt="Couple outdoors golden hour" loading="lazy" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -304,7 +350,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide6.webp">
-            <img src="assets/images/hero/desktop/slide6.webp" alt="Couple portrait" fetchpriority="high" />
+            <img src="assets/images/hero/desktop/slide6.webp" alt="Couple portrait" loading="lazy" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -322,6 +368,7 @@
           <span class="hero__dot"></span>
           <span class="hero__dot"></span>
           <span class="hero__dot"></span>
+          <span class="hero__dot"></span>
         </div>
       </section>
 
@@ -334,7 +381,7 @@
         <p class="section-label">Selected Work</p>
         <h2>Recent Stories</h2>
       </div>
-      <a href="gallery.html" class="home-featured__cta">View Full Gallery &rarr;</a>
+      <a href="/gallery" class="home-featured__cta">View Full Gallery &rarr;</a>
     </div>
     <div class="home-featured__grid">
 
@@ -397,7 +444,7 @@
         <!-- Video 1 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="9zBTBwBRJak">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/9zBTBwBRJak/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/9zBTBwBRJak/hqdefault.jpg';" alt="Video 1" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/9zBTBwBRJak/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/9zBTBwBRJak/hqdefault.jpg';" alt="RamG Production Wedding Film — Morocco Reverie" class="home-cinema__card-img" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -407,7 +454,7 @@
         <!-- Video 2 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="PVZhXcrjIMU">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/PVZhXcrjIMU/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/PVZhXcrjIMU/hqdefault.jpg';" alt="Video 2" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/PVZhXcrjIMU/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/PVZhXcrjIMU/hqdefault.jpg';" alt="RamG Production Cinematic Film — Emotional Ceremony" class="home-cinema__card-img" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -417,7 +464,7 @@
         <!-- Video 3 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="593OHK24NSg">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/593OHK24NSg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/593OHK24NSg/hqdefault.jpg';" alt="Video 3" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/593OHK24NSg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/593OHK24NSg/hqdefault.jpg';" alt="RamG Production Wedding Film — Fine Art Story" class="home-cinema__card-img" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -427,7 +474,7 @@
         <!-- Video 4 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="LJTD84eWPtY">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/LJTD84eWPtY/hqdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/LJTD84eWPtY/mqdefault.jpg';" alt="Video 4" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/LJTD84eWPtY/hqdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/LJTD84eWPtY/mqdefault.jpg';" alt="RamG Production Wedding Film — Destination Europe" class="home-cinema__card-img" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -437,7 +484,7 @@
         <!-- Video 5 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="OlZW-xJBegg">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/OlZW-xJBegg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/OlZW-xJBegg/hqdefault.jpg';" alt="Video 5" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/OlZW-xJBegg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/OlZW-xJBegg/hqdefault.jpg';" alt="RamG Production Wedding Film — Love Highlights" class="home-cinema__card-img" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -475,21 +522,21 @@
         <div class="home-service__num">01</div>
         <h3 class="home-service__title">Weddings &amp; Ceremonies</h3>
         <p class="home-service__desc">Full-day documentary coverage of your ceremony — candid emotions, quiet rituals, and every stolen glance between you.</p>
-        <a href="gallery.html" class="home-service__arrow">&#8594;</a>
+        <a href="/gallery" class="home-service__arrow">&#8594;</a>
       </div>
 
       <div class="home-service reveal reveal-delay-1">
         <div class="home-service__num">02</div>
         <h3 class="home-service__title">Eshoot Sessions</h3>
         <p class="home-service__desc">Intimate editorial shoots built around your story — a location, a feeling, a mood. No posing scripts. Just real connection.</p>
-        <a href="gallery.html" class="home-service__arrow">&#8594;</a>
+        <a href="/gallery" class="home-service__arrow">&#8594;</a>
       </div>
 
       <div class="home-service reveal reveal-delay-2">
         <div class="home-service__num">03</div>
         <h3 class="home-service__title">Fine Art Portraits</h3>
         <p class="home-service__desc">Single-subject or family portraits crafted with the same fine-art lens — light, stillness, and the complexity within simplicity.</p>
-        <a href="contact.html" class="home-service__arrow">&#8594;</a>
+        <a href="/contact" class="home-service__arrow">&#8594;</a>
       </div>
 
     </div>
@@ -519,7 +566,7 @@
         Our work explores <strong>humour, pain, compassion, and joy</strong> — seeking
         complexity within simplicity to tell compelling stories that last beyond the moment.
       </p>
-      <a href="about.html" class="home-about__link reveal reveal-delay-4">Read the full story</a>
+      <a href="/about" class="home-about__link reveal reveal-delay-4">Read the full story</a>
     </div>
   </section>
 
@@ -559,6 +606,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="js/main.js?v=1.0.2"></script>
+  <script defer src="js/main.js?v=1.0.5"></script>
 </body>
 </html>

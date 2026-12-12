@@ -6,7 +6,12 @@
   <title>Portfolio Gallery — Fine Art Wedding Photography Archive | RamG Production</title>
   <meta name="description" content="Explore the official visual archive of RamG Production — curated fine art wedding stories, engagement sessions, luxury portraits, and destination films." />
   <meta name="keywords" content="RamG Production portfolio, wedding gallery Belgium, luxury wedding photos, fine art portrait gallery" />
-  <link rel="canonical" href="https://ramgproduction.com/gallery" />
+  <link rel="canonical" href="https://www.ramgprods.com/gallery" />
+
+  <!-- Fonts & Resource Hints (Zero render-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" />
 
   <!-- Geo Tags -->
   <meta name="geo.region" content="BE" />
@@ -16,10 +21,13 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ramgproduction.com/gallery" />
+  <meta property="og:url" content="https://www.ramgprods.com/gallery" />
   <meta property="og:title" content="Portfolio Gallery — RamG Production Fine Art Photography" />
   <meta property="og:description" content="Curated fine art wedding archive, intimate couple sessions, and cinematic wedding stories captured across Belgium and worldwide." />
-  <meta property="og:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta property="og:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portfolio Gallery — RamG Production Fine Art Photography Archive" />
   <meta property="og:site_name" content="RamG Production" />
   <meta property="og:locale" content="en_US" />
 
@@ -27,7 +35,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Portfolio Gallery — RamG Production" />
   <meta name="twitter:description" content="Curated visual archive of fine art weddings, editorial portraits, and destination stories." />
-  <meta name="twitter:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image:alt" content="Portfolio Gallery — RamG Production Fine Art Photography Archive" />
 
   <!-- YouTube / Google DNS Preconnect for fast video startup -->
   <link rel="preconnect" href="https://www.youtube.com" />
@@ -50,39 +59,64 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": ["PhotographyBusiness", "LocalBusiness"],
+        "@id": "https://www.ramgprods.com/#organization",
+        "name": "RamG Production",
+        "url": "https://www.ramgprods.com/",
+        "logo": "https://www.ramgprods.com/assets/images/ramg-prods.png",
+        "image": "https://www.ramgprods.com/assets/images/ramg-prods.png",
+        "description": "Belgium-based luxury fine art wedding photographer and visual production studio dedicated to documenting love stories and cinematic films worldwide.",
+        "telephone": "+32493899387",
+        "email": "Ramgprods@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "BE",
+          "addressRegion": "Belgium"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "50.8503",
+          "longitude": "4.3517"
+        },
+        "sameAs": [
+          "https://www.instagram.com/ramgprods"
+        ],
+        "priceRange": "€€€"
+      },
+      {
         "@type": "ImageGallery",
-        "@id": "https://ramgproduction.com/gallery#gallery",
-        "url": "https://ramgproduction.com/gallery",
+        "@id": "https://www.ramgprods.com/gallery#gallery",
+        "url": "https://www.ramgprods.com/gallery",
         "name": "Portfolio Gallery — RamG Production",
         "description": "Curated visual archive of fine art wedding photography, portraits, and films by RamG Production.",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://ramgproduction.com/#website",
-          "url": "https://ramgproduction.com/",
+          "@id": "https://www.ramgprods.com/#website",
+          "url": "https://www.ramgprods.com/",
           "name": "RamG Production"
         }
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://ramgproduction.com/gallery#breadcrumb",
+        "@id": "https://www.ramgprods.com/gallery#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://ramgproduction.com/"
+            "item": "https://www.ramgprods.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Gallery",
-            "item": "https://ramgproduction.com/gallery"
+            "item": "https://www.ramgprods.com/gallery"
           }
         ]
       },
       {
         "@type": "FAQPage",
-        "@id": "https://ramgproduction.com/gallery#faq",
+        "@id": "https://www.ramgprods.com/gallery#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -90,6 +124,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, our portfolio gallery allows filtering by Weddings, Films, Fine Art Portraits, Destination Stories, and Editorial Sessions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "In what resolution are the portfolio photos and cinematic films captured?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All wedding photography is delivered in curated high-resolution print format, and cinematic highlight films are produced in 4K resolution."
             }
           }
         ]
@@ -133,15 +175,15 @@
 
   <!-- NAV -->
   <nav class="nav scrolled" id="nav">
-    <a href="index.html" class="nav__brand-logo" aria-label="RamG Production Home">
+    <a href="/" class="nav__brand-logo" aria-label="RamG Production Home">
       <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__brand-logo-img" />
     </a>
     <ul class="nav__desktop-links">
-      <li><a href="index.html" class="nav__desktop-link">Home</a></li>
-      <li><a href="about.html" class="nav__desktop-link">About</a></li>
-      <li><a href="gallery.html" class="nav__desktop-link active">Gallery</a></li>
-      <li><a href="reviews.html" class="nav__desktop-link">Reviews</a></li>
-      <li><a href="contact.html" class="nav__desktop-link">Contact</a></li>
+      <li><a href="/" class="nav__desktop-link">Home</a></li>
+      <li><a href="/about" class="nav__desktop-link">About</a></li>
+      <li><a href="/gallery" class="nav__desktop-link active">Gallery</a></li>
+      <li><a href="/reviews" class="nav__desktop-link">Reviews</a></li>
+      <li><a href="/contact" class="nav__desktop-link">Contact</a></li>
     </ul>
     <button class="nav__burger" id="burgerBtn" aria-label="Toggle Menu">
       <span class="nav__burger-text">Menu</span>
@@ -157,7 +199,7 @@
     
     <div class="nav__overlay-content">
       <div class="nav__overlay-header">
-        <a href="index.html" class="nav__logo">
+        <a href="/" class="nav__logo">
           <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__overlay-logo-img" />
         </a>
         <button class="nav__overlay-close" id="overlayCloseBtn" aria-label="Close Menu">
@@ -170,31 +212,31 @@
         <nav class="nav__overlay-nav">
           <ul class="nav__overlay-list">
             <li class="nav__overlay-item">
-              <a href="index.html" class="nav__overlay-link">
+              <a href="/" class="nav__overlay-link">
                 <span class="nav__overlay-num">01</span>
                 <span class="nav__overlay-label">Home</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="about.html" class="nav__overlay-link">
+              <a href="/about" class="nav__overlay-link">
                 <span class="nav__overlay-num">02</span>
                 <span class="nav__overlay-label">About</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="gallery.html" class="nav__overlay-link">
+              <a href="/gallery" class="nav__overlay-link">
                 <span class="nav__overlay-num">03</span>
                 <span class="nav__overlay-label">Gallery</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="reviews.html" class="nav__overlay-link">
+              <a href="/reviews" class="nav__overlay-link">
                 <span class="nav__overlay-num">04</span>
                 <span class="nav__overlay-label">Reviews</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="contact.html" class="nav__overlay-link">
+              <a href="/contact" class="nav__overlay-link">
                 <span class="nav__overlay-num">05</span>
                 <span class="nav__overlay-label">Contact</span>
               </a>
@@ -312,6 +354,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script defer type="module" src="js/gallery.js"></script>
-  <script defer src="js/main.js?v=1.0.2"></script>
+  <script defer src="js/main.js?v=1.0.5"></script>
 </body>
 </html>

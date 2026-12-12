@@ -6,11 +6,7 @@
 import { auth, db } from "/js/firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-// Cloudinary Configuration
-const CLOUD_NAME = "dxbdobdxt";
-const UPLOAD_PRESET = "website_gallery";
-const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
+import { uploadImageToCloudinary, escapeHtml } from "./cloudinary-helper.js";
 
 // DOM Elements - State
 const loadingState = document.getElementById("adminGalleryLoading");
@@ -141,15 +137,18 @@ function createAdminGalleryCard(item, index = 0) {
     thumbUrl = getOptimizedCloudinaryUrl(item.cloudinaryUrl, 400);
   }
 
+  const safeTitle = escapeHtml(item.title || "");
+  const safeCategory = escapeHtml(item.category || "Uncategorized");
+
   card.innerHTML = `
-    <img src="${thumbUrl}" alt="${item.title || 'Gallery Item'}" class="admin-gallery-item__thumb" loading="lazy" />
+    <img src="${escapeHtml(thumbUrl)}" alt="${safeTitle || 'Gallery Item'}" class="admin-gallery-item__thumb" loading="lazy" />
     <div class="admin-gallery-item__info">
-      <h3 class="admin-gallery-item__title" title="${item.title || ''}">${item.title || 'Untitled'}</h3>
+      <h3 class="admin-gallery-item__title" title="${safeTitle}">${safeTitle || 'Untitled'}</h3>
       <div class="admin-gallery-item__meta">
-        <span class="admin-gallery-item__category">${item.category || 'Uncategorized'}</span>
+        <span class="admin-gallery-item__category">${safeCategory}</span>
         <div class="admin-gallery-item__order-editor">
           <label>Order:</label>
-          <input type="number" class="order-input" data-id="${item.id}" value="${item.order || 0}" min="1" max="${currentGalleryItems.length}" />
+          <input type="number" class="order-input" data-id="${escapeHtml(item.id)}" value="${item.order || 0}" min="1" max="${currentGalleryItems.length}" />
         </div>
       </div>
       <div class="admin-gallery-item__meta" style="margin-top: 4px;">
@@ -157,8 +156,8 @@ function createAdminGalleryCard(item, index = 0) {
       </div>
     </div>
     <div class="admin-gallery-item__actions">
-      <button class="btn-action btn-edit" data-id="${item.id}">Edit</button>
-      <button class="btn-action btn-action--danger btn-delete" data-id="${item.id}">Delete</button>
+      <button class="btn-action btn-edit" data-id="${escapeHtml(item.id)}">Edit</button>
+      <button class="btn-action btn-action--danger btn-delete" data-id="${escapeHtml(item.id)}">Delete</button>
     </div>
   `;
 
@@ -288,19 +287,9 @@ galleryForm.addEventListener("submit", async (e) => {
         const file = inputImage.files[0];
         if (!file) throw new Error("Please select an image to upload.");
 
-        // Cloudinary Upload
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("upload_preset", UPLOAD_PRESET);
-        formData.append("folder", "website-gallery");
-
-        const uploadRes = await fetch(CLOUDINARY_UPLOAD_URL, { method: "POST", body: formData });
-        const uploadData = await uploadRes.json();
-        
-        if (!uploadRes.ok) throw new Error(uploadData.error?.message || "Failed to upload image to Cloudinary.");
-        
-        cloudinaryUrl = uploadData.secure_url;
-        cloudinaryPublicId = uploadData.public_id;
+        const uploaded = await uploadImageToCloudinary(file, "website-gallery");
+        cloudinaryUrl = uploaded.secureUrl;
+        cloudinaryPublicId = uploaded.publicId;
       } else {
         const rawYt = inputYoutubeId.value.trim();
         youtubeId = extractYoutubeId(rawYt);
@@ -441,36 +430,51 @@ deleteModalConfirm.addEventListener("click", async () => {
   deleteModalConfirm.textContent = "Deleting...";
 
   try {
+    let cloudinaryWarning = "";
+
     if (itemToDelete.mediaType === "image" && itemToDelete.cloudinaryPublicId) {
-      // 1. Authenticate with Vercel API
       const user = auth.currentUser;
       if (!user) throw new Error("You must be logged in.");
-      
-      const idToken = await user.getIdToken();
-      
-      // 2. Call secure serverless deletion endpoint
-      const res = await fetch("/api/delete-image", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          idToken: idToken,
-          publicId: itemToDelete.cloudinaryPublicId
-        })
-      });
 
-      const result = await res.json();
-      if (!res.ok) {
-        throw new Error(result.error || "Failed to delete image from Cloudinary.");
+      try {
+        const idToken = await user.getIdToken();
+        const res = await fetch("/api/delete-image", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            idToken: idToken,
+            publicId: itemToDelete.cloudinaryPublicId
+          })
+        });
+
+        const rawText = await res.text();
+        let result = {};
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          result = {};
+        }
+
+        if (!res.ok) {
+          cloudinaryWarning = result.error || `HTTP ${res.status}`;
+          console.warn("[Admin Gallery] Cloudinary cleanup warning:", cloudinaryWarning);
+        }
+      } catch (cloudErr) {
+        cloudinaryWarning = cloudErr.message || "Network error";
+        console.warn("[Admin Gallery] Cloudinary cleanup skipped:", cloudinaryWarning);
       }
     }
 
-    // 3. Delete from Firestore (Only reached if Image Delete succeeded, or if it's a Video)
+    // Always delete from Firestore so the website gallery removes the item cleanly
     await deleteDoc(doc(db, "gallery", itemToDelete.id));
 
-    // 4. Cleanup and Refresh
+    // Cleanup and Refresh
     closeModals();
     if (window.showToast) {
-      window.showToast(`🗑️ Gallery item deleted successfully!`, "delete");
+      const msg = cloudinaryWarning
+        ? `🗑️ Removed from website gallery (Cloudinary cleanup skipped: ${cloudinaryWarning}).`
+        : `🗑️ Gallery item deleted successfully!`;
+      window.showToast(msg, "delete");
     }
     itemToDelete = null;
     loadGalleryItems();

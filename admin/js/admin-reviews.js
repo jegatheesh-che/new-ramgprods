@@ -6,11 +6,7 @@
 import { auth, db } from "/js/firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { collection, getDocs, doc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-// Cloudinary Configuration
-const CLOUD_NAME = "dxbdobdxt";
-const UPLOAD_PRESET = "website_gallery";
-const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
+import { uploadImageToCloudinary, escapeHtml } from "./cloudinary-helper.js";
 
 // Navigation Tabs
 const tabGallery = document.getElementById("tabGallery");
@@ -237,28 +233,28 @@ function createAdminReviewCard(item, index = 0) {
   card.style.animationDelay = `${index * 0.05}s`;
   card.dataset.id = item.id;
 
-  const defaultAvatar = "assets/images/excellents/DSC09416.webp";
+  const defaultAvatar = "/assets/images/excellents/DSC09416.webp";
   const avatarSrc = item.avatarUrl || defaultAvatar;
   const starsString = renderStars(item.stars || 5);
 
   card.innerHTML = `
     <div>
       <div class="admin-review-card__header">
-        <img src="${avatarSrc}" alt="${item.name || 'Client'}" class="admin-review-card__avatar" />
+        <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(item.name || 'Client')}" class="admin-review-card__avatar" />
         <div>
-          <h3 class="admin-review-card__name">${item.name || 'Anonymous Client'}</h3>
-          <p class="admin-review-card__subtitle">${item.subtitle || 'Client Story'}</p>
+          <h3 class="admin-review-card__name">${escapeHtml(item.name || 'Anonymous Client')}</h3>
+          <p class="admin-review-card__subtitle">${escapeHtml(item.subtitle || 'Client Story')}</p>
         </div>
       </div>
-      <div class="admin-review-card__stars">${starsString} (${item.stars || 5}/5 Stars)</div>
-      <p class="admin-review-card__text">&ldquo;${item.text || ''}&rdquo;</p>
+      <div class="admin-review-card__stars">${starsString} (${Number(item.stars) || 5}/5 Stars)</div>
+      <p class="admin-review-card__text">&ldquo;${escapeHtml(item.text || '')}&rdquo;</p>
     </div>
     
     <div class="admin-review-card__footer">
-      <span class="admin-review-card__badge">${item.badge || 'Verified Client'}</span>
+      <span class="admin-review-card__badge">${escapeHtml(item.badge || 'Verified Client')}</span>
       <div class="admin-gallery-item__actions">
-        <button type="button" class="btn-action btn-edit" data-id="${item.id}" title="Edit Review">Edit</button>
-        <button type="button" class="btn-action btn-delete" data-id="${item.id}" title="Delete Review">Delete</button>
+        <button type="button" class="btn-action btn-edit" data-id="${escapeHtml(item.id)}" title="Edit Review">Edit</button>
+        <button type="button" class="btn-action btn-delete" data-id="${escapeHtml(item.id)}" title="Delete Review">Delete</button>
       </div>
     </div>
   `;
@@ -353,20 +349,8 @@ if (reviewForm) {
 
       // Handle Avatar Image Upload if provided
       if (inputAvatar && inputAvatar.files && inputAvatar.files[0]) {
-        const file = inputAvatar.files[0];
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("upload_preset", UPLOAD_PRESET);
-        formData.append("folder", "website-reviews");
-
-        const uploadRes = await fetch(CLOUDINARY_UPLOAD_URL, { method: "POST", body: formData });
-        const uploadData = await uploadRes.json();
-        
-        if (uploadRes.ok) {
-          avatarUrl = uploadData.secure_url;
-        } else {
-          throw new Error(uploadData.error?.message || "Failed to upload client avatar to Cloudinary.");
-        }
+        const uploaded = await uploadImageToCloudinary(inputAvatar.files[0], "website-reviews");
+        avatarUrl = uploaded.secureUrl;
       }
 
       if (isEdit) {

@@ -3,9 +3,12 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper function to verify if the request is from an authenticated Admin
+    // Helper function to verify if the request is from an authorized Admin UID
     function isAdmin() {
-      return request.auth != null;
+      return request.auth != null && request.auth.uid in [
+        "0Eie7fgjcCf9ZK3NABUNjDdq9P72",
+        "Clv3HzefFYeobDihUzGkpi3Ps2s2"
+      ];
     }
 
     // Rules for Gallery Collection

@@ -60,11 +60,14 @@ if (nav) {
     nav.classList.toggle('scrolled', window.scrollY > 40);
   }, { passive: true });
 
-  // Active link
-  const path = window.location.pathname.replace(/\/$/, '') || '/';
-  document.querySelectorAll('.nav__link, .nav__mobile .nav__link').forEach(link => {
+  // Active link highlight for clean URLs
+  const rawPath = window.location.pathname.replace(/\/$/, '') || '/';
+  const cleanPath = rawPath.endsWith('.html') ? rawPath.slice(0, -5) || '/' : rawPath;
+  document.querySelectorAll('.nav__desktop-link, .nav__overlay-link, .nav__link').forEach(link => {
     const href = link.getAttribute('href');
-    if (href && (href === path || (path === '' && href === 'index.html') || path.includes(href.replace('.html', '')))) {
+    if (!href) return;
+    const cleanHref = href === 'index.html' ? '/' : href.replace('.html', '');
+    if (cleanHref === cleanPath || (cleanPath === '/' && (cleanHref === '/' || cleanHref === ''))) {
       link.classList.add('active');
     }
   });

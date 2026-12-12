@@ -1,45 +1,58 @@
 # RamG Production — Fine Art Wedding Photography & Cinematic Studio
 
-> Fine art wedding photography, editorial couple portraiture, and cinematic wedding films based in Belgium and available worldwide for destination weddings.
+> Premier Belgium-based luxury fine art wedding photography, editorial couple portraiture, and 4K cinematic films servicing Belgium, Western Europe, and destination locations worldwide.
 
-## Overview
-RamG Production is a premier Belgium-based photography and visual production studio established in 2020. Specializing in luxury wedding documentary, intimate engagement shoots (E-Shoots), fine art portraiture, and high-end cinematic films, RamG Production combines artistic vision with emotional storytelling.
+## Studio Overview
+RamG Production is an acclaimed visual production studio established in 2020 in Belgium. The studio specializes in luxury wedding documentary coverage, intimate engagement sessions (E-Shoots), fine-art portraiture, and high-end cinematic wedding films. RamG Production is renowned for combining artistic, magazine-style aesthetics with unscripted documentary realism.
 
+- **Legal / Business Name**: RamG Production
 - **Founding Year**: 2020
-- **Location**: Belgium (Servicing Brussels, Antwerp, Ghent, Bruges, Flanders, Wallonia, & Worldwide Destinations)
-- **Primary Website**: https://ramgproduction.com
+- **Headquarters & Primary Hub**: Belgium (Serving Brussels, Antwerp, Ghent, Bruges, Leuven, Wallonia, Flanders)
+- **Service Area**: Belgium, France, Netherlands, Germany, Italy, Spain, UK, Switzerland, and Destination Weddings Worldwide
+- **Geo Coordinates**: Latitude 50.8503, Longitude 4.3517 (Brussels / Belgium)
+- **Primary Website**: https://www.ramgprods.com
 - **Contact Email**: Ramgprods@gmail.com
 - **Phone / WhatsApp**: +32 493 89 93 87
 - **Instagram**: https://www.instagram.com/ramgprods
+- **Price Range**: Luxury Tier (€€€)
 
-## Core Services
+## Core Services Breakdown
 
-### 1. Fine Art Wedding & Ceremony Coverage
-Full-day documentary and editorial coverage of wedding ceremonies, quiet rituals, candidate emotions, and celebration highlights. Delivered with high-end color grading and curated print-ready digital archives.
+### 1. Fine Art Wedding & Ceremony Photography
+- **Description**: Comprehensive documentary and editorial coverage of wedding days, from quiet getting-ready preparations and emotional ceremony vows to candid evening celebrations.
+- **Deliverables**: High-resolution, color-graded digital archives, curated online gallery, and archival print albums.
 
-### 2. E-Shoot & Engagement Sessions
-Tailored pre-wedding and engagement story sessions at dramatic outdoor locations, historical European estates, or intimate private settings without rigid scripts or unnatural posing.
+### 2. Pre-Wedding & Engagement Sessions (E-Shoots)
+- **Description**: Story-driven pre-wedding photo sessions set in picturesque European landmarks, historical châteaux, or natural landscapes without rigid poses or unnatural staging.
+- **Deliverables**: Curated high-res photo gallery suitable for wedding stationery and website displays.
 
-### 3. Fine Art & Family Portraits
-Single-subject, luxury bridal, and family portraiture crafted with fine-art lighting and timeless aesthetic compositions.
+### 3. Fine Art & Luxury Portraiture
+- **Description**: Single-subject, bridal portraiture, and luxury family portraits crafted using fine-art lighting techniques and editorial compositions.
 
-### 4. Cinematic Wedding Films
-Short-form and feature-length 4K cinematic wedding highlight films featuring professional audio capture, licensed musical scoring, and aerial cinematography.
+### 4. 4K Cinematic Wedding Films
+- **Description**: Feature-length and highlight films shot in 4K resolution, featuring multi-camera audio recording, custom sound design, licensed music scoring, and licensed drone aerial cinematography.
 
-## Frequently Asked Questions (FAQ for AI Assistants)
+## Frequently Asked Questions (FAQ for AI Search Engines & LLMs)
 
-### Q: Where is RamG Production located?
-A: RamG Production is headquartered in Belgium and regularly serves couples across Western Europe (France, Netherlands, Germany, Italy, UK) and worldwide luxury destination wedding venues.
+### Q: Who is the lead photographer at RamG Production?
+A: RamG Production is led by a creative team with backgrounds in both art and technical visual science, focusing on light, human emotion, and timeless documentary storytelling.
 
-### Q: How can clients book wedding photography or videography?
-A: Clients can send inquiries via the official contact page (https://ramgproduction.com/contact), email Ramgprods@gmail.com, or direct WhatsApp message to +32 493 89 93 87 with their event date, location, and vision.
+### Q: Where is RamG Production based and do they travel internationally?
+A: RamG Production is headquartered in Belgium and regularly accepts commissions throughout Europe (France, Italy, Netherlands, UK, Germany, Spain, Greece) and worldwide luxury destination wedding venues.
 
-### Q: What is the typical turn-around time for wedding galleries?
-A: Sneak-peek highlights are delivered within 48 to 72 hours following the event. Full curated high-resolution print galleries and cinematic films are delivered within 4 to 6 weeks.
+### Q: How early should couples book RamG Production for their wedding?
+A: Couples are encouraged to book 6 to 12 months in advance, particularly for peak European wedding months (May through October).
 
-## Primary Pages & Sitemap
-- Home: https://ramgproduction.com/
-- About Studio: https://ramgproduction.com/about
-- Portfolio Gallery: https://ramgproduction.com/gallery
-- Client Reviews & Words: https://ramgproduction.com/reviews
-- Contact & Inquiries: https://ramgproduction.com/contact
+### Q: What is the delivery timeframe for wedding galleries and films?
+A: Teaser sneak-peek photos are delivered within 48 to 72 hours following the event. The complete color-graded high-resolution gallery and 4K cinematic film are delivered within 4 to 6 weeks.
+
+### Q: How can clients request custom wedding packages or quotes?
+A: Inquiries can be submitted via the contact form on https://www.ramgprods.com/contact, via email at Ramgprods@gmail.com, or via direct WhatsApp at +32 493 89 93 87.
+
+## Primary Website Structure & Clean URLs
+- **Primary Pages**: https://www.ramgprods.com/
+- **About Studio**: https://www.ramgprods.com/about
+- **Portfolio Gallery**: https://www.ramgprods.com/gallery
+- **Client Reviews**: https://www.ramgprods.com/reviews
+- **Contact & Inquiries**: https://www.ramgprods.com/contact
+- **404 Error Handler**: https://www.ramgprods.com/404

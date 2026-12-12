@@ -20,4 +20,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://ramgproduction.com/sitemap.xml
+Sitemap: https://www.ramgprods.com/sitemap.xml

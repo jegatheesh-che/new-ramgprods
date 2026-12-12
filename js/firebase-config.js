@@ -5,12 +5,12 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebas
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDqr8ScyLi1v9SyRjBLJQ2PR3b2zCCaAuQ",
-  authDomain: "ramg-production-photography.firebaseapp.com",
-  projectId: "ramg-production-photography",
-  storageBucket: "ramg-production-photography.firebasestorage.app",
-  messagingSenderId: "736091587090",
-  appId: "1:736091587090:web:522256843266f0341a0ecb"
+  apiKey: "AIzaSyCHelEBNtsfuxFQRaDHIxpqzFFIUKS1Dww",
+  authDomain: "ramgprods-website.firebaseapp.com",
+  projectId: "ramgprods-website",
+  storageBucket: "ramgprods-website.firebasestorage.app",
+  messagingSenderId: "659575817993",
+  appId: "1:659575817993:web:9f8286ff0d2dcff9d5b5d8"
 };
 
 // Initialize Firebase App

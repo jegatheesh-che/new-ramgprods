@@ -6,7 +6,12 @@
   <title>About Us — Fine Art Wedding Photographer &amp; Filmmaker | RamG Production</title>
   <meta name="description" content="Meet RamG Production — Belgium-based lead photography &amp; visual production studio specializing in fine art wedding photography, storytelling portraits, and cinematic films." />
   <meta name="keywords" content="About RamG Production, Belgium wedding photographer story, fine art photography studio Belgium, luxury wedding storyteller Europe" />
-  <link rel="canonical" href="https://ramgproduction.com/about" />
+  <link rel="canonical" href="https://www.ramgprods.com/about" />
+
+  <!-- Fonts & Resource Hints (Zero render-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" />
 
   <!-- Geo Tags -->
   <meta name="geo.region" content="BE" />
@@ -16,10 +21,13 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://ramgproduction.com/about" />
+  <meta property="og:url" content="https://www.ramgprods.com/about" />
   <meta property="og:title" content="About Us — RamG Production | Fine Art Storytelling Studio" />
   <meta property="og:description" content="Learn about our artistic philosophy, passion for human emotion, and documentary wedding filmmaking process across Belgium and worldwide destinations." />
-  <meta property="og:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta property="og:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="About RamG Production — Fine Art Wedding Photographer &amp; Filmmaker" />
   <meta property="og:site_name" content="RamG Production" />
   <meta property="og:locale" content="en_US" />
 
@@ -27,7 +35,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About RamG Production — Fine Art Wedding Photographer" />
   <meta name="twitter:description" content="Art & Science unified by light. Documenting love stories and authentic human moments since 2020." />
-  <meta name="twitter:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image:alt" content="About RamG Production — Fine Art Wedding Photographer &amp; Filmmaker" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/ramg-prods.png" />
@@ -41,46 +50,79 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": ["PhotographyBusiness", "LocalBusiness"],
+        "@id": "https://www.ramgprods.com/#organization",
+        "name": "RamG Production",
+        "url": "https://www.ramgprods.com/",
+        "logo": "https://www.ramgprods.com/assets/images/ramg-prods.png",
+        "image": "https://www.ramgprods.com/assets/images/ramg-prods.png",
+        "description": "Belgium-based luxury fine art wedding photographer and visual production studio dedicated to documenting love stories and cinematic films worldwide.",
+        "telephone": "+32493899387",
+        "email": "Ramgprods@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "BE",
+          "addressRegion": "Belgium"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "50.8503",
+          "longitude": "4.3517"
+        },
+        "sameAs": [
+          "https://www.instagram.com/ramgprods"
+        ],
+        "priceRange": "€€€"
+      },
+      {
         "@type": "AboutPage",
-        "@id": "https://ramgproduction.com/about#webpage",
-        "url": "https://ramgproduction.com/about",
+        "@id": "https://www.ramgprods.com/about#webpage",
+        "url": "https://www.ramgprods.com/about",
         "name": "About Us — RamG Production",
         "description": "Meet RamG Production — Belgium-based lead photography & visual production studio specializing in fine art wedding photography.",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://ramgproduction.com/#website",
-          "url": "https://ramgproduction.com/",
+          "@id": "https://www.ramgprods.com/#website",
+          "url": "https://www.ramgprods.com/",
           "name": "RamG Production"
         }
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://ramgproduction.com/about#breadcrumb",
+        "@id": "https://www.ramgprods.com/about#breadcrumb",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://ramgproduction.com/"
+            "item": "https://www.ramgprods.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "About",
-            "item": "https://ramgproduction.com/about"
+            "item": "https://www.ramgprods.com/about"
           }
         ]
       },
       {
         "@type": "FAQPage",
-        "@id": "https://ramgproduction.com/about#faq",
+        "@id": "https://www.ramgprods.com/about#faq",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "What is the artistic approach of RamG Production?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RamG Production combines documentary realism with fine-art magazine styling to capture authentic human emotion, light, and timeless moments."
+              "text": "RamG Production combines documentary realism with fine-art magazine styling to capture authentic human emotion, light, and timeless moments without rigid staging."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When was RamG Production established?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RamG Production was established in 2020 in Belgium, drawing from background knowledge in art and visual science."
             }
           }
         ]
@@ -124,15 +166,15 @@
 
   <!-- NAV -->
   <nav class="nav scrolled" id="nav">
-    <a href="index.html" class="nav__brand-logo" aria-label="RamG Production Home">
+    <a href="/" class="nav__brand-logo" aria-label="RamG Production Home">
       <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__brand-logo-img" />
     </a>
     <ul class="nav__desktop-links">
-      <li><a href="index.html" class="nav__desktop-link">Home</a></li>
-      <li><a href="about.html" class="nav__desktop-link active">About</a></li>
-      <li><a href="gallery.html" class="nav__desktop-link">Gallery</a></li>
-      <li><a href="reviews.html" class="nav__desktop-link">Reviews</a></li>
-      <li><a href="contact.html" class="nav__desktop-link">Contact</a></li>
+      <li><a href="/" class="nav__desktop-link">Home</a></li>
+      <li><a href="/about" class="nav__desktop-link active">About</a></li>
+      <li><a href="/gallery" class="nav__desktop-link">Gallery</a></li>
+      <li><a href="/reviews" class="nav__desktop-link">Reviews</a></li>
+      <li><a href="/contact" class="nav__desktop-link">Contact</a></li>
     </ul>
     <button class="nav__burger" id="burgerBtn" aria-label="Toggle Menu">
       <span class="nav__burger-text">Menu</span>
@@ -148,7 +190,7 @@
     
     <div class="nav__overlay-content">
       <div class="nav__overlay-header">
-        <a href="index.html" class="nav__logo">
+        <a href="/" class="nav__logo">
           <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__overlay-logo-img" />
         </a>
         <button class="nav__overlay-close" id="overlayCloseBtn" aria-label="Close Menu">
@@ -161,31 +203,31 @@
         <nav class="nav__overlay-nav">
           <ul class="nav__overlay-list">
             <li class="nav__overlay-item">
-              <a href="index.html" class="nav__overlay-link">
+              <a href="/" class="nav__overlay-link">
                 <span class="nav__overlay-num">01</span>
                 <span class="nav__overlay-label">Home</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="about.html" class="nav__overlay-link">
+              <a href="/about" class="nav__overlay-link">
                 <span class="nav__overlay-num">02</span>
                 <span class="nav__overlay-label">About</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="gallery.html" class="nav__overlay-link">
+              <a href="/gallery" class="nav__overlay-link">
                 <span class="nav__overlay-num">03</span>
                 <span class="nav__overlay-label">Gallery</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="reviews.html" class="nav__overlay-link">
+              <a href="/reviews" class="nav__overlay-link">
                 <span class="nav__overlay-num">04</span>
                 <span class="nav__overlay-label">Reviews</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="contact.html" class="nav__overlay-link">
+              <a href="/contact" class="nav__overlay-link">
                 <span class="nav__overlay-num">05</span>
                 <span class="nav__overlay-label">Contact</span>
               </a>
@@ -226,17 +268,14 @@
         <div class="hero__text-col">
           <p class="hero__eyebrow reveal">About Me</p>
           <div class="hero__title-wrap">
-            <h1 class="hero__title">Every story</h1>
-          </div>
-          <div class="hero__title-wrap">
-            <h1 class="hero__title italic">deserves to be remembered.</h1>
+            <h1 class="hero__title">Every story <span class="hero__title-line italic">deserves to be remembered.</span></h1>
           </div>
           
           <p class="hero__desc reveal reveal-delay-2">
             My journey into photography and filmmaking began in 2018, when I discovered that a single photograph could preserve a feeling forever and a single video could bring those emotions back to life. What started as a passion quickly became my purpose.
           </p>
           
-          <a href="contact.html" class="hero__cta reveal reveal-delay-3">Let's Tell Your Story &rarr;</a>
+          <a href="/contact" class="hero__cta reveal reveal-delay-3">Let's Tell Your Story &rarr;</a>
         </div>
         
         <div class="hero__image-col reveal">
@@ -302,7 +341,7 @@
           <p>
             When you choose to work with me, you&rsquo;re not just hiring someone with a camera. You&rsquo;re choosing someone who genuinely cares about your story, values your memories, and is committed to capturing them with creativity, passion, and authenticity. Thank you for being part of my journey. I look forward to telling your story through my lens.
           </p>
-          <a href="contact.html" class="hero__cta">Let's Tell Your Story &rarr;</a>
+          <a href="/contact" class="hero__cta">Let's Tell Your Story &rarr;</a>
         </div>
         <div class="editorial-image-wrapper">
           <img src="assets/images/excellents/slide4.webp" alt="RamG Production Studio" loading="lazy" />
@@ -346,6 +385,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script defer type="module" src="js/about-content.js"></script>
-  <script defer src="js/main.js?v=1.0.4"></script>
+  <script defer src="js/main.js?v=1.0.5"></script>
 </body>
 </html>

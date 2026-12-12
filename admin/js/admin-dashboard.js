@@ -158,11 +158,13 @@ window.showToast = function(message, type = "success", duration = 3500) {
   toast.innerHTML = `
     <div class="admin-toast__body">
       <span class="admin-toast__icon">${icon}</span>
-      <span class="admin-toast__text">${message}</span>
+      <span class="admin-toast__text"></span>
     </div>
     <button type="button" class="admin-toast__close" aria-label="Close Toast">&times;</button>
     <div class="admin-toast__progress" style="animation-duration: ${duration}ms;"></div>
   `;
+  const textEl = toast.querySelector(".admin-toast__text");
+  if (textEl) textEl.textContent = message;
 
   const closeBtn = toast.querySelector(".admin-toast__close");
   const dismissToast = () => {

@@ -10,6 +10,16 @@ document.addEventListener("DOMContentLoaded", () => {
   loadFirestoreReviews();
 });
 
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 function renderStars(rating = 5) {
   const num = parseInt(rating) || 5;
   return "★".repeat(num) + "☆".repeat(5 - num);
@@ -68,19 +78,19 @@ function createReviewCardDOM(item, index = 0) {
   card.innerHTML = `
     <div class="review-card__header">
       <div class="review-card__avatar">
-        <img src="${avatarSrc}" alt="${item.name || 'Client'}" />
+        <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(item.name || 'Client')}" />
       </div>
       <div>
-        <h3 class="review-card__name">${item.name || 'Anonymous Couple'}</h3>
-        <p class="review-card__location">${item.subtitle || 'Client Story'}</p>
+        <h3 class="review-card__name">${escapeHtml(item.name || 'Anonymous Couple')}</h3>
+        <p class="review-card__location">${escapeHtml(item.subtitle || 'Client Story')}</p>
       </div>
     </div>
     <div class="review-card__stars">${starsString}</div>
     <p class="review-card__text">
-      &ldquo;${item.text || ''}&rdquo;
+      &ldquo;${escapeHtml(item.text || '')}&rdquo;
     </p>
     <div class="review-card__footer">
-      <span class="review-card__badge">${item.badge || 'Verified Client'}</span>
+      <span class="review-card__badge">${escapeHtml(item.badge || 'Verified Client')}</span>
     </div>
   `;
 

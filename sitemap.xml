@@ -4,35 +4,35 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   
   <url>
-    <loc>https://ramgproduction.com/</loc>
+    <loc>https://www.ramgprods.com/</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   
   <url>
-    <loc>https://ramgproduction.com/about</loc>
+    <loc>https://www.ramgprods.com/about</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://ramgproduction.com/gallery</loc>
+    <loc>https://www.ramgprods.com/gallery</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   
   <url>
-    <loc>https://ramgproduction.com/reviews</loc>
+    <loc>https://www.ramgprods.com/reviews</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   
   <url>
-    <loc>https://ramgproduction.com/contact</loc>
+    <loc>https://www.ramgprods.com/contact</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

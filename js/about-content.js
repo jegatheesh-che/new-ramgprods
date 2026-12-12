@@ -70,7 +70,7 @@ function renderDynamicSections(sections) {
             ${formatParagraphs(sec.desc || '')}
           </div>
           
-          <a href="contact.html" class="hero__cta reveal reveal-delay-3" style="margin-top: 24px; display: inline-block;">Let's Tell Your Story &rarr;</a>
+          <a href="/contact" class="hero__cta reveal reveal-delay-3" style="margin-top: 24px; display: inline-block;">Let's Tell Your Story &rarr;</a>
         </div>
         
         <div class="hero__image-col reveal">

@@ -6,7 +6,12 @@
   <title>Client Words &amp; Reviews — RamG Production | Belgium Wedding Testimonials</title>
   <meta name="description" content="Read authentic words, love stories, and verified client reviews for RamG Production — fine art wedding photography &amp; cinematic films in Belgium and destination locations." />
   <meta name="keywords" content="RamG Production reviews, Belgium wedding photographer reviews, client testimonials wedding photography" />
-  <link rel="canonical" href="https://ramgproduction.com/reviews" />
+  <link rel="canonical" href="https://www.ramgprods.com/reviews" />
+
+  <!-- Fonts & Resource Hints (Zero render-blocking) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" />
 
   <!-- Geo Tags -->
   <meta name="geo.region" content="BE" />
@@ -16,10 +21,13 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ramgproduction.com/reviews" />
+  <meta property="og:url" content="https://www.ramgprods.com/reviews" />
   <meta property="og:title" content="Client Words &amp; Reviews — RamG Production" />
   <meta property="og:description" content="Read authentic client testimonials and love stories from couples who trusted RamG Production for fine art wedding photography." />
-  <meta property="og:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta property="og:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Client Words &amp; Reviews — RamG Production Belgium Wedding Photography" />
   <meta property="og:site_name" content="RamG Production" />
   <meta property="og:locale" content="en_US" />
 
@@ -27,7 +35,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Client Reviews — RamG Production" />
   <meta name="twitter:description" content="Authentic words and love stories from our clients." />
-  <meta name="twitter:image" content="https://ramgproduction.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image" content="https://www.ramgprods.com/assets/images/ramg-prods.png" />
+  <meta name="twitter:image:alt" content="Client Words &amp; Reviews — RamG Production Belgium Wedding Photography" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/ramg-prods.png" />
@@ -41,27 +50,29 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "BreadcrumbList",
-        "@id": "https://ramgproduction.com/reviews#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://ramgproduction.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Reviews",
-            "item": "https://ramgproduction.com/reviews"
-          }
-        ]
-      },
-      {
-        "@type": "PhotographyBusiness",
-        "@id": "https://ramgproduction.com/#organization",
+        "@type": ["PhotographyBusiness", "LocalBusiness"],
+        "@id": "https://www.ramgprods.com/#organization",
         "name": "RamG Production",
+        "url": "https://www.ramgprods.com/",
+        "logo": "https://www.ramgprods.com/assets/images/ramg-prods.png",
+        "image": "https://www.ramgprods.com/assets/images/ramg-prods.png",
+        "description": "Belgium-based luxury fine art wedding photographer and visual production studio dedicated to documenting love stories and cinematic films worldwide.",
+        "telephone": "+32493899387",
+        "email": "Ramgprods@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "BE",
+          "addressRegion": "Belgium"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "50.8503",
+          "longitude": "4.3517"
+        },
+        "sameAs": [
+          "https://www.instagram.com/ramgprods"
+        ],
+        "priceRange": "€€€",
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "5.0",
@@ -71,8 +82,26 @@
         }
       },
       {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.ramgprods.com/reviews#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.ramgprods.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Reviews",
+            "item": "https://www.ramgprods.com/reviews"
+          }
+        ]
+      },
+      {
         "@type": "FAQPage",
-        "@id": "https://ramgproduction.com/reviews#faq",
+        "@id": "https://www.ramgprods.com/reviews#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -123,15 +152,15 @@
 
   <!-- NAV -->
   <nav class="nav scrolled" id="nav">
-    <a href="index.html" class="nav__brand-logo" aria-label="RamG Production Home">
+    <a href="/" class="nav__brand-logo" aria-label="RamG Production Home">
       <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__brand-logo-img" />
     </a>
     <ul class="nav__desktop-links">
-      <li><a href="index.html" class="nav__desktop-link">Home</a></li>
-      <li><a href="about.html" class="nav__desktop-link">About</a></li>
-      <li><a href="gallery.html" class="nav__desktop-link">Gallery</a></li>
-      <li><a href="reviews.html" class="nav__desktop-link active">Reviews</a></li>
-      <li><a href="contact.html" class="nav__desktop-link">Contact</a></li>
+      <li><a href="/" class="nav__desktop-link">Home</a></li>
+      <li><a href="/about" class="nav__desktop-link">About</a></li>
+      <li><a href="/gallery" class="nav__desktop-link">Gallery</a></li>
+      <li><a href="/reviews" class="nav__desktop-link active">Reviews</a></li>
+      <li><a href="/contact" class="nav__desktop-link">Contact</a></li>
     </ul>
     <button class="nav__burger" id="burgerBtn" aria-label="Toggle Menu">
       <span class="nav__burger-text">Menu</span>
@@ -148,7 +177,7 @@
       
       <!-- Top Header inside Menu -->
       <div class="nav__overlay-header">
-        <a href="index.html" class="nav__logo">
+        <a href="/" class="nav__logo">
           <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__overlay-logo-img" />
         </a>
         <button class="nav__overlay-close" id="overlayCloseBtn" aria-label="Close Menu">
@@ -167,31 +196,31 @@
         <nav class="nav__overlay-nav">
           <ul class="nav__overlay-list">
             <li class="nav__overlay-item">
-              <a href="index.html" class="nav__overlay-link">
+              <a href="/" class="nav__overlay-link">
                 <span class="nav__overlay-num">01</span>
                 <span class="nav__overlay-label">Home</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="about.html" class="nav__overlay-link">
+              <a href="/about" class="nav__overlay-link">
                 <span class="nav__overlay-num">02</span>
                 <span class="nav__overlay-label">About</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="gallery.html" class="nav__overlay-link">
+              <a href="/gallery" class="nav__overlay-link">
                 <span class="nav__overlay-num">03</span>
                 <span class="nav__overlay-label">Gallery</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="reviews.html" class="nav__overlay-link">
+              <a href="/reviews" class="nav__overlay-link">
                 <span class="nav__overlay-num">04</span>
                 <span class="nav__overlay-label">Reviews</span>
               </a>
             </li>
             <li class="nav__overlay-item">
-              <a href="contact.html" class="nav__overlay-link">
+              <a href="/contact" class="nav__overlay-link">
                 <span class="nav__overlay-num">05</span>
                 <span class="nav__overlay-label">Contact</span>
               </a>
@@ -383,7 +412,7 @@
       <div class="reviews-cta-banner__content">
         <h2>Ready to Tell Your Story?</h2>
         <p>Let us preserve your most treasured moments with timeless elegance and cinematic artistry.</p>
-        <a href="contact.html" class="hero__cta">Inquire Your Date &rarr;</a>
+        <a href="/contact" class="hero__cta">Inquire Your Date &rarr;</a>
       </div>
     </section>
 
@@ -424,6 +453,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script defer type="module" src="js/reviews.js"></script>
-  <script defer src="js/main.js?v=1.0.1"></script>
+  <script defer src="js/main.js?v=1.0.5"></script>
 </body>
 </html>

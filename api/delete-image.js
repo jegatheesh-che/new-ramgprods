@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { idToken, publicId } = req.body;
+  const { idToken, publicId } = req.body || {};
 
   if (!idToken || !publicId) {
     return res.status(400).json({ error: 'Missing idToken or publicId' });
@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
   try {
     // 1. VERIFY FIREBASE TOKEN USING GOOGLE IDENTITY TOOLKIT REST API
     // No firebase-admin or package.json needed.
-    const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || "AIzaSyDqr8ScyLi1v9SyRjBLJQ2PR3b2zCCaAuQ";
+    const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || "AIzaSyCHelEBNtsfuxFQRaDHIxpqzFFIUKS1Dww";
     
     const verifyResponse = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_API_KEY}`, {
       method: 'POST',
@@ -36,14 +36,18 @@ module.exports = async function handler(req, res) {
 
     const uid = authData.users[0].localId;
 
-    // Must match the exact Admin UID defined in firestore.rules
-    if (uid !== "Zks20I2RBLdxaa7qIu6jG1kS5CP2") {
+    // Must match the exact Admin UIDs defined in firestore.rules
+    const ALLOWED_ADMIN_UIDS = [
+      "0Eie7fgjcCf9ZK3NABUNjDdq9P72",
+      "Clv3HzefFYeobDihUzGkpi3Ps2s2"
+    ];
+    if (!ALLOWED_ADMIN_UIDS.includes(uid)) {
       console.error("[Auth Error] Forbidden UID:", uid);
       return res.status(403).json({ error: 'Forbidden: Admin access required' });
     }
 
     // 2. CALL CLOUDINARY API TO DESTROY THE IMAGE
-    const CLOUDINARY_CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME || "dxbdobdxt";
+    const CLOUDINARY_CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME || "zci3mfhd";
     const CLOUDINARY_API_KEY = process.env.CLOUDINARY_API_KEY;
     const CLOUDINARY_API_SECRET = process.env.CLOUDINARY_API_SECRET;
 

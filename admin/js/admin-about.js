@@ -6,11 +6,7 @@
 import { auth, db } from "/js/firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-// Cloudinary Configuration
-const CLOUD_NAME = "dxbdobdxt";
-const UPLOAD_PRESET = "website_gallery";
-const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
+import { uploadImageToCloudinary, escapeHtml } from "./cloudinary-helper.js";
 
 // Max Sections Limit
 const MAX_SECTIONS = 10;
@@ -208,7 +204,7 @@ function renderAboutSections() {
 
         <div style="text-align: center;">
           <p style="font-size: 0.75rem; color: var(--clr-muted); margin-bottom: 4px;">Photo Preview</p>
-          <img class="sec-img-preview" src="${sec.imageUrl || '/assets/images/ramg-prods.png'}" alt="Preview" />
+          <img class="sec-img-preview" src="${escapeHtml(resolvePreviewUrl(sec.imageUrl))}" alt="Preview" />
         </div>
       </div>
     `;
@@ -219,15 +215,14 @@ function renderAboutSections() {
   attachCardEvents();
 }
 
-// Escape HTML special chars safely
-function escapeHtml(str) {
-  if (!str) return "";
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+// Using shared escapeHtml imported from ./cloudinary-helper.js
+function resolvePreviewUrl(url) {
+  if (!url) return "/assets/images/ramg-prods.png";
+  const trimmed = String(url).trim();
+  if (trimmed.startsWith("http") || trimmed.startsWith("/") || trimmed.startsWith("blob:") || trimmed.startsWith("data:")) {
+    return trimmed;
+  }
+  return "/" + trimmed;
 }
 
 // Event Listeners for Dynamic Cards
@@ -325,23 +320,10 @@ if (btnAddSection) {
   });
 }
 
-// Upload helper for Cloudinary
+// Upload helper for Cloudinary (compressed WebP in website-gallery folder)
 async function uploadToCloudinary(file) {
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("upload_preset", UPLOAD_PRESET);
-
-  const res = await fetch(CLOUDINARY_UPLOAD_URL, {
-    method: "POST",
-    body: formData
-  });
-
-  if (!res.ok) {
-    throw new Error("Failed to upload image to Cloudinary.");
-  }
-
-  const data = await res.json();
-  return data.secure_url;
+  const uploaded = await uploadImageToCloudinary(file, "website-gallery");
+  return uploaded.secureUrl;
 }
 
 // ================================================
