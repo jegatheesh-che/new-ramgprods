@@ -682,6 +682,11 @@ button { cursor: pointer; border: none; background: none; }
   }
 }
 
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
 /* ===== GOLDEN ARROW CURSOR ===== */
 .custom-cursor {
   position: fixed;
@@ -1061,9 +1066,10 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
 .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
 .hero__slide.active { opacity: 1; }
 .hero__slide picture { display: block; width: 100%; height: 100%; }
-.hero__slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.92); transform: scale(1.15); will-change: transform; }
+.hero__slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.92); transform: scale(1.15); }
 .hero__slide.active img,
 .hero__slide.exit img { 
+  will-change: transform;
   animation: zoom-out 8s cubic-bezier(0.21, 0.85, 0.35, 1) forwards; 
 }
 @keyframes zoom-out {
@@ -1283,14 +1289,13 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
   width: 100%; height: 100%; object-fit: cover;
   transition: filter 0.5s;
   filter: brightness(0.92) saturate(0.9);
-  transform: scale(1.4); /* Start heavily zoomed in */
-  will-change: transform;
+  transform: scale(1.12);
 }
 .home-featured__item.in-view img {
-  animation: zoom-out-scroll 25s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: zoom-out-scroll 20s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 @keyframes zoom-out-scroll {
-  0% { transform: scale(1.4); }
+  0% { transform: scale(1.12); }
   100% { transform: scale(1); }
 }
 .home-featured__item:hover img { filter: brightness(0.72); }
@@ -1688,7 +1693,6 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
   box-shadow: 
     inset 0 0 12px rgba(0, 0, 0, 0.7),
     0 20px 45px rgba(0, 0, 0, 0.85);
-  will-change: transform;
 }
 .home-about__img-wrap::after {
   display: none !important;
@@ -1928,39 +1932,45 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
   .footer__quote p { font-size: 14px; min-height: 70px; }
 }
 
-/* --- SHINY HOVER EFFECT --- */
-.shiny-wrapper {
+/* --- SHINY HOVER EFFECT (GPU transform, zero DOM wrapping) --- */
+.shiny-wrapper,
+.home-featured__item,
+.editorial-image-wrapper,
+.contact-split-media {
   position: relative;
   overflow: hidden;
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 .shiny-wrapper::before,
-.shiny-wrapper::after {
+.shiny-wrapper::after,
+.home-featured__item::after,
+.editorial-image-wrapper::after,
+.contact-split-media::after {
   content: '';
   position: absolute;
   top: 0;
-  left: -150%;
-  width: 50%;
+  left: 0;
+  width: 55%;
   height: 100%;
-  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
-  transform: skewX(-25deg);
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+  transform: translate3d(-220%, 0, 0) skewX(-25deg);
   z-index: 5;
   pointer-events: none;
 }
-.shiny-wrapper:hover::before {
-  animation: shine-sweep 2.5s ease forwards;
+.shiny-wrapper:hover::before,
+.home-featured__item:hover::after,
+.editorial-image-wrapper:hover::after,
+.contact-split-media:hover::after {
+  animation: shine-sweep 1.8s ease forwards;
 }
 .shiny-wrapper:hover::after {
-  animation: shine-sweep 2.5s ease 0.4s forwards;
+  animation: shine-sweep 1.8s ease 0.35s forwards;
 }
 @keyframes shine-sweep {
-  0% { left: -150%; }
-  100% { left: 250%; }
+  0% { transform: translate3d(-220%, 0, 0) skewX(-25deg); }
+  100% { transform: translate3d(380%, 0, 0) skewX(-25deg); }
 }
 
-/* --- PREMIUM GOLD/SILVER SHINE FOR CARDS --- */
+/* --- PREMIUM GOLD/SILVER SHINE FOR CARDS (GPU transform) --- */
 .home-intro,
 .home-services,
 .footer__quote {
@@ -1973,26 +1983,27 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
 .footer__quote::before {
   content: '';
   position: absolute;
-  top: 0; left: -150%;
-  width: 150%; height: 100%;
+  top: 0; left: 0;
+  width: 120%; height: 100%;
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(212, 175, 55, 0.3) 40%,
-    rgba(255, 255, 255, 0.9) 50%,
-    rgba(192, 192, 192, 0.35) 55%,
-    rgba(212, 175, 55, 0.3) 60%,
+    rgba(212, 175, 55, 0.25) 40%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(192, 192, 192, 0.3) 55%,
+    rgba(212, 175, 55, 0.25) 60%,
     transparent 80%
   );
-  animation: premium-shine 6s infinite ease-in-out;
+  transform: translate3d(-120%, 0, 0);
+  animation: premium-shine 7s infinite ease-in-out;
   pointer-events: none;
   z-index: 1;
 }
 
 @keyframes premium-shine {
-  0% { left: -150%; }
-  25% { left: 150%; }
-  100% { left: 150%; }
+  0% { transform: translate3d(-120%, 0, 0); }
+  25% { transform: translate3d(120%, 0, 0); }
+  100% { transform: translate3d(120%, 0, 0); }
 }
 
 /* ================================================
@@ -2574,25 +2585,31 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
   cursor: pointer;
-  transition: transform 0.4s var(--ease-gold), box-shadow 0.4s ease;
+  contain: layout style paint;
+  transition: transform 0.35s var(--ease-gold), opacity 0.22s ease;
+}
+
+.gallery-card.is-filtered-out,
+.review-card.is-filtered-out {
+  opacity: 0;
+  transform: scale(0.92);
 }
 
 .gallery-card img {
   width: 100%;
   height: auto;
   display: block;
-  transition: transform 0.6s var(--ease-expo), filter 0.4s ease;
+  transition: transform 0.55s var(--ease-expo);
 }
 
 .gallery-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
 }
 
 .gallery-card:hover img {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .gallery-card--tilt-left:hover { transform: translateY(-6px) rotate(-1.5deg); }
@@ -2605,16 +2622,15 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(10, 10, 8, 0.75);
-  backdrop-filter: blur(8px);
+  background: rgba(10, 10, 8, 0.85);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
   opacity: 0;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .gallery-card:hover .gallery-card__expand {
@@ -3214,7 +3230,8 @@ em, .section-title em, .home-intro__title em, .home-about__content h2 em {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  contain: layout style paint;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.22s ease;
 }
 
 .review-card:hover {

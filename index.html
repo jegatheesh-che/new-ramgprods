@@ -11,16 +11,9 @@
   <!-- Fonts & Resource Hints (Zero render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" />
-
-  <!-- YouTube / Google DNS Preconnect for fast video startup -->
-  <link rel="preconnect" href="https://www.youtube.com" />
-  <link rel="preconnect" href="https://www.youtube-nocookie.com" />
-  <link rel="preconnect" href="https://i.ytimg.com" />
-  <link rel="preconnect" href="https://s.ytimg.com" />
-  <link rel="preconnect" href="https://googlevideo.com" />
-  <link rel="dns-prefetch" href="https://www.youtube.com" />
-  <link rel="dns-prefetch" href="https://i.ytimg.com" />
+  <link rel="preload" as="image" href="assets/images/ramg-prods-logo.webp" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" /></noscript>
 
   <!-- Geo Tags for Local SEO & GEO -->
   <meta name="geo.region" content="BE" />
@@ -51,7 +44,7 @@
   <link rel="icon" type="image/png" href="assets/images/ramg-prods.png" />
   <link rel="apple-touch-icon" href="assets/images/ramg-prods.png" />
 
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=1.0.6" />
 
   <!-- Schema.org JSON-LD (SEO, AEO, GEO) -->
   <script type="application/ld+json">
@@ -196,7 +189,7 @@
   <!-- NAV -->
   <nav class="nav" id="nav">
     <a href="/" class="nav__brand-logo" aria-label="RamG Production Home">
-      <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__brand-logo-img" />
+      <img src="assets/images/ramg-prods-logo.webp" alt="RamG Production Logo" class="nav__brand-logo-img" width="400" height="237" decoding="async" />
     </a>
     <ul class="nav__desktop-links">
       <li><a href="/" class="nav__desktop-link active">Home</a></li>
@@ -221,7 +214,7 @@
       <!-- Top Header inside Menu -->
       <div class="nav__overlay-header">
         <a href="/" class="nav__logo">
-          <img src="assets/images/ramg-prods.png" alt="RamG Production Logo" class="nav__overlay-logo-img" />
+          <img src="assets/images/ramg-prods-logo.webp" alt="RamG Production Logo" class="nav__overlay-logo-img" width="400" height="237" loading="lazy" decoding="async" />
         </a>
         <button class="nav__overlay-close" id="overlayCloseBtn" aria-label="Close Menu">
           <span>Close</span>
@@ -314,7 +307,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide2.webp">
-            <img src="assets/images/hero/desktop/slide2.webp" alt="Wedding ceremony" loading="lazy" />
+            <img src="assets/images/hero/desktop/slide2.webp" alt="Wedding ceremony" loading="lazy" decoding="async" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -323,7 +316,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide3.webp">
-            <img src="assets/images/hero/desktop/slide3.webp" alt="Romantic couple portrait" loading="lazy" />
+            <img src="assets/images/hero/desktop/slide3.webp" alt="Romantic couple portrait" loading="lazy" decoding="async" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -332,7 +325,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide4.webp">
-            <img src="assets/images/hero/desktop/slide4.webp" alt="Fine art wedding" loading="lazy" />
+            <img src="assets/images/hero/desktop/slide4.webp" alt="Fine art wedding" loading="lazy" decoding="async" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -341,7 +334,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide5.webp">
-            <img src="assets/images/hero/desktop/slide5.webp" alt="Couple outdoors golden hour" loading="lazy" />
+            <img src="assets/images/hero/desktop/slide5.webp" alt="Couple outdoors golden hour" loading="lazy" decoding="async" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -350,7 +343,7 @@
         <div class="hero__slide">
           <picture>
             <source media="(max-width: 768px)" srcset="assets/images/hero/mobile/slide6.webp">
-            <img src="assets/images/hero/desktop/slide6.webp" alt="Couple portrait" loading="lazy" />
+            <img src="assets/images/hero/desktop/slide6.webp" alt="Couple portrait" loading="lazy" decoding="async" />
           </picture>
           <div class="hero__slide-overlay">
             <h2 class="hero__slide-brand">RamG Production</h2>
@@ -387,31 +380,31 @@
 
       <!-- Tall left item -->
       <div class="home-featured__item home-featured__item--tall reveal">
-        <img src="assets/images/excellents/DSC00716.webp" alt="Wedding couple — featured" loading="lazy" />
+        <img src="assets/images/excellents/DSC00716.webp" alt="Wedding couple — featured" loading="lazy" decoding="async" />
         <div class="home-featured__item-label"><p>The First Glance</p></div>
       </div>
 
       <!-- Top right -->
       <div class="home-featured__item reveal reveal-delay-1">
-        <img src="assets/images/excellents/DSC03370-2.webp" alt="Fine art wedding" loading="lazy" />
+        <img src="assets/images/excellents/DSC03370-2.webp" alt="Fine art wedding" loading="lazy" decoding="async" />
         <div class="home-featured__item-label"><p>Morocco Reverie</p></div>
       </div>
 
       <!-- Top far right -->
       <div class="home-featured__item reveal reveal-delay-2">
-        <img src="assets/images/excellents/DSC04366.webp" alt="Scotland highlands" loading="lazy" />
+        <img src="assets/images/excellents/DSC04366.webp" alt="Scotland highlands" loading="lazy" decoding="async" />
         <div class="home-featured__item-label"><p>Love, Rain &amp; Kiss</p></div>
       </div>
 
       <!-- Bottom right -->
       <div class="home-featured__item reveal reveal-delay-1">
-        <img src="assets/images/excellents/DSC06330.webp" alt="Portrait session" loading="lazy" />
+        <img src="assets/images/excellents/DSC06330.webp" alt="Portrait session" loading="lazy" decoding="async" />
         <div class="home-featured__item-label"><p>Still &amp; Found</p></div>
       </div>
 
       <!-- Bottom far right -->
       <div class="home-featured__item reveal reveal-delay-2">
-        <img src="assets/images/excellents/DSC06566.webp" alt="Destination wedding" loading="lazy" />
+        <img src="assets/images/excellents/DSC06566.webp" alt="Destination wedding" loading="lazy" decoding="async" />
         <div class="home-featured__item-label"><p>Golden Hour</p></div>
       </div>
 
@@ -444,7 +437,7 @@
         <!-- Video 1 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="9zBTBwBRJak">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/9zBTBwBRJak/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/9zBTBwBRJak/hqdefault.jpg';" alt="RamG Production Wedding Film — Morocco Reverie" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/9zBTBwBRJak/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/9zBTBwBRJak/hqdefault.jpg';" alt="RamG Production Wedding Film — Morocco Reverie" class="home-cinema__card-img" loading="lazy" decoding="async" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -454,7 +447,7 @@
         <!-- Video 2 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="PVZhXcrjIMU">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/PVZhXcrjIMU/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/PVZhXcrjIMU/hqdefault.jpg';" alt="RamG Production Cinematic Film — Emotional Ceremony" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/PVZhXcrjIMU/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/PVZhXcrjIMU/hqdefault.jpg';" alt="RamG Production Cinematic Film — Emotional Ceremony" class="home-cinema__card-img" loading="lazy" decoding="async" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -464,7 +457,7 @@
         <!-- Video 3 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="593OHK24NSg">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/593OHK24NSg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/593OHK24NSg/hqdefault.jpg';" alt="RamG Production Wedding Film — Fine Art Story" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/593OHK24NSg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/593OHK24NSg/hqdefault.jpg';" alt="RamG Production Wedding Film — Fine Art Story" class="home-cinema__card-img" loading="lazy" decoding="async" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -474,7 +467,7 @@
         <!-- Video 4 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="LJTD84eWPtY">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/LJTD84eWPtY/hqdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/LJTD84eWPtY/mqdefault.jpg';" alt="RamG Production Wedding Film — Destination Europe" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/LJTD84eWPtY/hqdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/LJTD84eWPtY/mqdefault.jpg';" alt="RamG Production Wedding Film — Destination Europe" class="home-cinema__card-img" loading="lazy" decoding="async" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -484,7 +477,7 @@
         <!-- Video 5 -->
         <div class="home-cinema__card simple-video-card" data-youtube-id="OlZW-xJBegg">
           <div class="home-cinema__card-media" style="margin-bottom: 0;">
-            <img src="https://img.youtube.com/vi/OlZW-xJBegg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/OlZW-xJBegg/hqdefault.jpg';" alt="RamG Production Wedding Film — Love Highlights" class="home-cinema__card-img" />
+            <img src="https://img.youtube.com/vi/OlZW-xJBegg/maxresdefault.jpg" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/OlZW-xJBegg/hqdefault.jpg';" alt="RamG Production Wedding Film — Love Highlights" class="home-cinema__card-img" loading="lazy" decoding="async" />
             <div class="play-overlay">
               <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </div>
@@ -549,7 +542,7 @@
     <div class="home-about__img-wrap reveal">
       <video
         id="about-section-video"
-        loop muted playsinline preload="metadata"
+        loop muted playsinline preload="none"
         title="RamG Production">
         <source src="assets/images/Ram G.webm" type="video/webm">
         <source src="assets/images/Ram G.mp4" type="video/mp4">
@@ -602,11 +595,6 @@
       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
     </svg>
   </button>
-  <!-- YouTube IFrame API loaded early (non-defer) for instant video startup on click -->
-  <script src="https://www.youtube.com/iframe_api" async></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script defer src="js/main.js?v=1.0.5"></script>
+  <script defer src="js/main.js?v=1.0.6"></script>
 </body>
 </html>

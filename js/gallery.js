@@ -1,13 +1,43 @@
 // ================================================
-// RAMG PRODUCTION — DYNAMIC FIRESTORE GALLERY
-// Fetch & Render Gallery Cards from Firestore (Instant Load & Background Sync)
+// RAMG PRODUCTION — DYNAMIC FIRESTORE GALLERY (OPTIMIZED)
+// Instant sessionStorage cache + Cloudinary responsive WebP + background sync
 // ================================================
 
 import { db } from "./firebase-config.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+const GALLERY_CACHE_KEY = "ramg_cache_gallery_v1";
+
+function renderGalleryItems(galleryMasonry, items) {
+  galleryMasonry.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  items.forEach((item, index) => {
+    frag.appendChild(createGalleryCardDOM(item, index));
+  });
+  galleryMasonry.appendChild(frag);
+
+  if (typeof window.initScrollReveal === "function") {
+    window.initScrollReveal();
+  }
+  if (typeof window.initGalleryInteractions === "function") {
+    window.initGalleryInteractions();
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  // Ensure interactions are initialized immediately for pre-rendered cards
+  const galleryMasonry = document.getElementById("galleryMasonry");
+  if (galleryMasonry) {
+    try {
+      const cachedRaw = sessionStorage.getItem(GALLERY_CACHE_KEY);
+      if (cachedRaw) {
+        const cachedItems = JSON.parse(cachedRaw);
+        if (Array.isArray(cachedItems) && cachedItems.length > 0) {
+          renderGalleryItems(galleryMasonry, cachedItems);
+        }
+      }
+    } catch (e) {}
+  }
+
   if (typeof window.initGalleryInteractions === "function") {
     window.initGalleryInteractions();
   }
@@ -19,45 +49,57 @@ async function loadFirestoreGallery() {
   if (!galleryMasonry) return;
 
   try {
-    console.log("[Firestore Gallery] Syncing documents from /gallery in background...");
-    
     const querySnapshot = await getDocs(collection(db, "gallery"));
-    
+
     if (querySnapshot.empty) {
-      console.log("[Firestore Gallery] /gallery collection is empty. Retaining default archive.");
       return;
     }
 
     const items = [];
-    querySnapshot.forEach((doc) => {
-      items.push({ id: doc.id, ...doc.data() });
+    querySnapshot.forEach((docSnap) => {
+      items.push({ id: docSnap.id, ...docSnap.data() });
     });
 
     items.sort((a, b) => (a.order || 0) - (b.order || 0));
 
-    console.log(`[Firestore Gallery] Loaded ${items.length} items from Firestore.`);
-
-    // Replace grid only if Firestore returned valid data
     if (items.length > 0) {
-      galleryMasonry.innerHTML = "";
-      items.forEach((item) => {
-        const cardEl = createGalleryCardDOM(item);
-        galleryMasonry.appendChild(cardEl);
-      });
+      const serialized = JSON.stringify(items.map(({ createdAt, updatedAt, ...rest }) => rest));
+      let prevSerialized = null;
+      try { prevSerialized = sessionStorage.getItem(GALLERY_CACHE_KEY); } catch (e) {}
 
-      // Re-initialize GSAP reveals & interactions for newly injected cards
-      if (typeof window.initScrollReveal === "function") {
-        window.initScrollReveal();
-      }
-      if (typeof window.initGalleryInteractions === "function") {
-        window.initGalleryInteractions();
+      if (prevSerialized !== serialized || galleryMasonry.children.length === 0) {
+        renderGalleryItems(galleryMasonry, items);
+        try { sessionStorage.setItem(GALLERY_CACHE_KEY, serialized); } catch (e) {}
       }
     }
-
   } catch (error) {
-    console.warn("[Firestore Gallery] Network/Permission notice, displaying pre-hydrated archive:", error);
-    // Keep instant pre-hydrated cards intact so user sees 0ms fast website
+    console.warn("[Firestore Gallery] Notice loading gallery:", error);
   }
+}
+
+function getOptimizedCloudinaryUrl(url, width = 900) {
+  if (!url || typeof url !== "string") return "";
+  const marker = "/image/upload/";
+  const idx = url.indexOf(marker);
+  if (idx === -1 || !url.includes("res.cloudinary.com/")) return url;
+  const after = url.slice(idx + marker.length);
+  // Skip if already transformed
+  if (/^(?:[a-z]_[^/]+,?)+(\/|$)/i.test(after) && !/^v\d+\//.test(after)) {
+    return url;
+  }
+  return `${url.slice(0, idx + marker.length)}f_auto,q_auto:good,c_limit,w_${width}/${after}`;
+}
+
+function extractYoutubeId(input) {
+  if (!input) return "";
+  input = String(input).trim();
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+  const match = input.match(regExp);
+  if (match && match[2] && match[2].length === 11) {
+    return match[2];
+  }
+  const clean = input.split(/[?&#]/)[0].replace(/^.*[\\\/]/, "");
+  return clean.length === 11 ? clean : input;
 }
 
 function escapeHtml(str) {
@@ -70,46 +112,32 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
-function getOptimizedCloudinaryUrl(url, width = 800) {
-  // If the cloud restricts dynamic transformations, the optimized URL will return 401/403.
-  // To ensure images always load, we fallback to the original URL.
-  return url;
-}
-
-function extractYoutubeId(input) {
-  if (!input) return "";
-  input = String(input).trim();
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-  const match = input.match(regExp);
-  if (match && match[2] && match[2].length === 11) {
-    return match[2];
-  }
-  const clean = input.split(/[?&#]/)[0].replace(/^.*[\\\/]/, '');
-  return clean.length === 11 ? clean : input;
-}
-
-function createGalleryCardDOM(item) {
+function createGalleryCardDOM(item, index = 0) {
   const card = document.createElement("div");
-  card.className = `gallery-card ${item.tiltClass || ''} reveal`;
+  card.className = `gallery-card ${item.tiltClass || ""} reveal`;
   card.dataset.id = item.id;
   card.dataset.category = item.category || "uncategorized";
   card.dataset.title = item.title || "";
 
+  const isEager = index < 3;
+  const loadAttr = isEager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+
   if (item.mediaType === "video") {
     const cleanYtId = extractYoutubeId(item.youtubeId);
     card.setAttribute("data-youtube-id", cleanYtId);
-    
-    // Check if admin uploaded a custom thumbnail image for the video
-    const customThumb = item.cloudinaryUrl || item.imageUrl || "";
-    const primaryThumb = customThumb || `https://img.youtube.com/vi/${cleanYtId}/maxresdefault.jpg`;
-    const hqThumb = `https://img.youtube.com/vi/${cleanYtId}/hqdefault.jpg`;
-    const mqThumb = `https://img.youtube.com/vi/${cleanYtId}/mqdefault.jpg`;
-    const brandFallback = `assets/images/ramg-prods.png`;
 
-    const onerrorAttr = `if(!this.dataset.failStep){this.dataset.failStep=1;this.src='${escapeHtml(hqThumb)}';}else if(this.dataset.failStep=='1'){this.dataset.failStep=2;this.src='${escapeHtml(mqThumb)}';}else{this.src='${brandFallback}';}`;
+    const customThumb = item.cloudinaryUrl || item.imageUrl || "";
+    const gridWidth = window.innerWidth <= 768 ? 720 : 900;
+    const primaryThumb = customThumb
+      ? getOptimizedCloudinaryUrl(customThumb, gridWidth)
+      : `https://img.youtube.com/vi/${cleanYtId}/hqdefault.jpg`;
+    const mqThumb = `https://img.youtube.com/vi/${cleanYtId}/mqdefault.jpg`;
+    const brandFallback = `assets/images/ramg-prods-logo.webp`;
+
+    const onerrorAttr = `if(!this.dataset.failStep){this.dataset.failStep=1;this.src='${escapeHtml(mqThumb)}';}else{this.src='${brandFallback}';}`;
 
     card.innerHTML = `
-      <img src="${escapeHtml(primaryThumb)}" alt="${escapeHtml(item.title || 'Video')}" loading="lazy" onerror="${onerrorAttr}" />
+      <img src="${escapeHtml(primaryThumb)}" alt="${escapeHtml(item.title || "Video")}" ${loadAttr} decoding="async" onerror="${onerrorAttr}" />
       <div class="gallery-card__video-badge">
         <svg viewBox="0 0 24 24">
           <polygon points="6 3 20 12 6 21 6 3"></polygon>
@@ -118,12 +146,14 @@ function createGalleryCardDOM(item) {
       <div class="gallery-card__expand">&#10530;</div>
     `;
   } else {
-    // Image item
     const rawUrl = item.cloudinaryUrl || item.imageUrl || "";
-    const optimizedUrl = getOptimizedCloudinaryUrl(rawUrl, 800);
-    card.setAttribute("data-image-url", optimizedUrl);
+    const gridWidth = window.innerWidth <= 768 ? 720 : 900;
+    const gridUrl = getOptimizedCloudinaryUrl(rawUrl, gridWidth);
+    const fullUrl = getOptimizedCloudinaryUrl(rawUrl, 1800);
+    card.setAttribute("data-image-url", gridUrl);
+    card.setAttribute("data-full-url", fullUrl);
     card.innerHTML = `
-      <img src="${escapeHtml(optimizedUrl)}" alt="${escapeHtml(item.title || 'Photo')}" loading="lazy" />
+      <img src="${escapeHtml(gridUrl)}" alt="${escapeHtml(item.title || "Photo")}" ${loadAttr} decoding="async" />
       <div class="gallery-card__expand">&#10530;</div>
     `;
   }

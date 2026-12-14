@@ -6,7 +6,23 @@
 import { db } from "./firebase-config.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+const ABOUT_CACHE_KEY = "ramg_cache_about_v1";
+
 document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const cachedRaw = sessionStorage.getItem(ABOUT_CACHE_KEY);
+    if (cachedRaw) {
+      const cachedSections = JSON.parse(cachedRaw);
+      if (Array.isArray(cachedSections) && cachedSections.length > 0) {
+        renderDynamicSections(cachedSections);
+        initAboutExpanders();
+        if (typeof window.initScrollReveal === "function") {
+          window.initScrollReveal();
+        }
+      }
+    }
+  } catch (e) {}
+
   loadFirestoreAboutContent();
   initAboutExpanders();
 });
@@ -17,15 +33,20 @@ async function loadFirestoreAboutContent() {
     const docSnap = await getDoc(docRef);
 
     if (!docSnap.exists()) {
-      console.log("[About Content] Using default pre-hydrated About content.");
       return;
     }
 
     const data = docSnap.data();
 
-    // If dynamic sections array exists, render full dynamic story
     if (Array.isArray(data.sections) && data.sections.length > 0) {
-      renderDynamicSections(data.sections);
+      const serialized = JSON.stringify(data.sections);
+      let prevSerialized = null;
+      try { prevSerialized = sessionStorage.getItem(ABOUT_CACHE_KEY); } catch (e) {}
+
+      if (prevSerialized !== serialized) {
+        renderDynamicSections(data.sections);
+        try { sessionStorage.setItem(ABOUT_CACHE_KEY, serialized); } catch (e) {}
+      }
     }
 
     initAboutExpanders();
@@ -33,7 +54,6 @@ async function loadFirestoreAboutContent() {
     if (typeof window.initScrollReveal === "function") {
       window.initScrollReveal();
     }
-
   } catch (err) {
     console.warn("[About Content] Notice loading Firestore content:", err);
   }
@@ -75,7 +95,7 @@ function renderDynamicSections(sections) {
         
         <div class="hero__image-col reveal">
           <div class="hero__image-wrapper">
-            <img src="${validImg(sec.imageUrl)}" alt="${escapeHtml(sec.title || 'About RamG Production')}" class="hero__image" fetchpriority="high" />
+            <img src="${validImg(sec.imageUrl)}" alt="${escapeHtml(sec.title || 'About RamG Production')}" class="hero__image" fetchpriority="high" decoding="async" />
           </div>
         </div>
       `;
@@ -94,7 +114,7 @@ function renderDynamicSections(sections) {
 
       const imgColHtml = `
         <div class="editorial-image-wrapper">
-          <img src="${validImg(sec.imageUrl)}" alt="${escapeHtml(sec.title || 'RamG Production')}" loading="lazy" />
+          <img src="${validImg(sec.imageUrl)}" alt="${escapeHtml(sec.title || 'RamG Production')}" loading="lazy" decoding="async" />
         </div>
       `;
 
@@ -119,7 +139,15 @@ function formatParagraphs(text) {
 // Validate and return a safe image URL (no broken leading-slash relative paths)
 function validImg(url) {
   if (!url || url.trim() === '' || url.trim() === '/') {
-    return 'assets/images/ramg-prods.png';
+    return 'assets/images/ramg-prods-logo.webp';
+  }
+  const marker = '/image/upload/';
+  const idx = url.indexOf(marker);
+  if (idx !== -1 && url.includes('res.cloudinary.com/')) {
+    const after = url.slice(idx + marker.length);
+    if (!/^(?:[a-z]_[^/]+,?)+(\/|$)/i.test(after) || /^v\d+\//.test(after)) {
+      return `${url.slice(0, idx + marker.length)}f_auto,q_auto:good,c_limit,w_1200/${after}`;
+    }
   }
   return url;
 }
